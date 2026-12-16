@@ -2,12 +2,8 @@
    NENVI — Overseas English website (preview build)
    ========================================================================== */
 
-@font-face{font-family:'Manrope';src:url('../fonts/Manrope-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'Manrope';src:url('../fonts/Manrope-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Manrope';src:url('../fonts/Manrope-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:'Inter';src:url('../fonts/Inter-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Inter';src:url('../fonts/Inter-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'Inter';src:url('../fonts/Inter-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url('../fonts/Manrope-600.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../fonts/Inter-400.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 
 :root{
   --navy:#0B1F33;
@@ -184,7 +180,7 @@ body.nav-open .mobile-nav{display:block}
 .line-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .28s,transform .28s,border-color .28s}
 .line-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);border-color:#CFDDE8}
 .line-card__media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#EAF1F5}
-.line-card__media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.line-card__media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s}
 .line-card:hover .line-card__media img{transform:scale(1.035)}
 .line-card__num{position:absolute;left:20px;top:20px;background:rgba(11,31,51,.82);backdrop-filter:blur(4px);color:#fff;font-family:'Manrope',sans-serif;font-weight:700;font-size:.76rem;letter-spacing:.1em;padding:6px 11px;border-radius:5px}
 .line-card__body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
@@ -272,7 +268,7 @@ body.nav-open .mobile-nav{display:block}
 .page-hero .lead{font-size:clamp(1rem,1.2vw,1.12rem)}
 .page-hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .page-hero__media{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-md);background:#E8F0F4}
-.page-hero__media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.page-hero__media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top}
 .breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin-bottom:26px}
 .breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;margin:0;padding:0}
 .breadcrumb li{display:inline-flex;align-items:center;gap:8px}
@@ -286,7 +282,7 @@ body.nav-open .mobile-nav{display:block}
 .product-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:box-shadow .25s,transform .25s,border-color .25s}
 .product-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);border-color:#CFDDE8}
 .product-card__media{aspect-ratio:4/3;overflow:hidden;background:#EDF4F7}
-.product-card__media img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.product-card__media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .45s}
 .product-card:hover .product-card__media img{transform:scale(1.04)}
 .product-card__body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .product-card h3{font-size:1.04rem;line-height:1.32;margin-bottom:8px}
@@ -383,7 +379,7 @@ body.nav-open .mobile-nav{display:block}
 .q-step p{font-size:.9rem;color:var(--slate);line-height:1.62}
 .patent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .patent-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.patent-card img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:top center;background:#F2F6F8}
+.patent-card img{display:block;width:100%;height:auto;aspect-ratio:600/849;object-fit:contain;object-position:top center;background:#F2F6F8}
 .patent-card figcaption{padding:16px 18px;font-size:.86rem;color:var(--slate);border-top:1px solid var(--line)}
 .patent-card figcaption strong{display:block;font-family:'Manrope',sans-serif;color:var(--navy);font-size:.95rem;margin-bottom:2px}
 
@@ -545,7 +541,6 @@ body.nav-open .mobile-nav{display:block}
   .cert-card__body strong{font-size:.85rem}
   .quality-steps{grid-template-columns:1fr}
   .patent-grid{grid-template-columns:1fr}
-  .patent-card img{aspect-ratio:4/3.4}
   .line-links{grid-template-columns:1fr}
   .site-list{grid-template-columns:1fr 1fr}
   .form-card{padding:26px 20px 24px}
