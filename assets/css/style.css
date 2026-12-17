@@ -116,6 +116,8 @@ ul{margin:0;padding:0;list-style:none}
 .topbar a{color:#D5E2ED;transition:color .2s}
 .topbar a:hover{color:#fff}
 .topbar__contacts{display:flex;align-items:center;gap:20px}
+.topbar__wa{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#fff!important}
+.topbar__wa svg{flex:none;color:#25D366}
 
 .site-header{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
 .site-header.is-scrolled{box-shadow:0 8px 30px rgba(11,31,51,.08)}
