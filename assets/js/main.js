@@ -71,15 +71,7 @@
   if (hero) {
     var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero__slide'));
     var dots = Array.prototype.slice.call(hero.querySelectorAll('.hero__dot'));
-    var caption = hero.querySelector('.hero__caption');
-    var capKicker = hero.querySelector('.hero__caption-kicker');
-    var capStrong = hero.querySelector('[data-cap-strong]');
-    var capText = hero.querySelector('[data-cap-text]');
-    var heroCopy = [
-      { kicker: '01 · Cleanroom consumables', strong: '5,000+', text: 'specifications across 300+ product categories, made and tested in-house.' },
-      { kicker: '02 · Static control', strong: 'ESD control', text: 'Ionizers, grounding, mats and testers — one stack from bench to production line.' },
-      { kicker: '03 · In-house manufacturing', strong: 'Suzhou base', text: 'Spinning, weaving, finishing and in-house testing, controlled end to end since 2007.' }
-    ];
+    var captions = Array.prototype.slice.call(hero.querySelectorAll('.hero__caption'));
     var current = 0;
     var timer = null;
     var paused = false;
@@ -95,15 +87,15 @@
         dot.classList.toggle('is-active', on);
         dot.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      var copy = heroCopy[current];
-      if (copy && caption) {
-        if (capKicker) { capKicker.textContent = copy.kicker; }
-        if (capStrong) { capStrong.textContent = copy.strong; }
-        if (capText) { capText.textContent = copy.text; }
-        caption.classList.remove('is-switching');
-        void caption.offsetWidth;
-        caption.classList.add('is-switching');
-      }
+      captions.forEach(function (cap, i) {
+        var on = i === current;
+        cap.classList.toggle('is-active', on);
+        cap.classList.remove('is-switching');
+        if (on && !reducedMotion) {
+          void cap.offsetWidth;
+          cap.classList.add('is-switching');
+        }
+      });
     };
     var startTimer = function () {
       if (reducedMotion || slides.length < 2) { return; }
