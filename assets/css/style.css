@@ -967,3 +967,4 @@ html{scroll-padding-top:110px}
   html:not(.js) .nav-toggle{display:none}
 }
 html:not(.js) .reveal{opacity:1;transform:none}
+.error-page__hint{font-size:1.05rem;font-weight:600;color:var(--navy);margin:4px 0 16px}
