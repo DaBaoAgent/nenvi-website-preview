@@ -45,3 +45,6 @@ Key facts: founded April 2007 in Suzhou, Jiangsu, China; ISO 9001, ISO 14001 and
 - [NENVI Company Profile](https://dabaoagent.github.io/nenvi-website-preview/assets/downloads/nenvi-company-profile.pdf)
 - [Cleanroom RFQ Checklist](https://dabaoagent.github.io/nenvi-website-preview/assets/downloads/cleanroom-rfq-checklist.pdf)
 - [Full text version](https://dabaoagent.github.io/nenvi-website-preview/llms-full.txt)
+
+## Brand film
+- [NENVI brand film — From fibre to finished consumable (30 s, MP4, 1280×720)](https://dabaoagent.github.io/nenvi-website-preview/assets/video/nenvi-film-en.mp4): Silent-autoplay brand film on the home page covering interwoven fibres, cleanroom wipes, cleanroom paper, industrial wipes, ESD garments and footwear, cleanroom consumables and the industries served. Poster frame: https://dabaoagent.github.io/nenvi-website-preview/assets/img/hero-film-poster.webp
