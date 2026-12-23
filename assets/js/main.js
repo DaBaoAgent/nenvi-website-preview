@@ -274,7 +274,7 @@
     });
   });
 
-  // Contact form — builds a pre-filled email to the sales inbox
+  // Contact form — validates required fields, builds a pre-filled email to the sales inbox
   var form = document.querySelector('#contact-form');
   if (form) {
     var params = new URLSearchParams(window.location.search);
@@ -292,35 +292,86 @@
     }
 
     var status = form.querySelector('.form-status');
+    var messages = {
+      name: 'Please enter your name.',
+      company: 'Please enter your company name.',
+      email: 'Please enter your email address.',
+      country: 'Please enter your country or region.',
+      phone: 'Please enter a valid phone number (6–15 digits; spaces, + and - allowed).',
+      product: 'Please choose a product series or service.',
+      message: 'Please tell us what you need (at least 10 characters).',
+      privacy: 'Please tick the box so we may respond to your inquiry.'
+    };
+    var checkField = function (field) {
+      var msg = '';
+      var name = field.name;
+      var isCheck = field.type === 'checkbox';
+      var val = isCheck ? field.checked : (field.value || '').trim();
+      if (field.required && !val) {
+        msg = messages[name] || 'This field is required.';
+      } else if (field.id === 'field-email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+        msg = 'Please enter a valid email address, e.g. name@company.com.';
+      } else if (field.id === 'field-phone' && val) {
+        var digits = val.replace(/\D/g, '');
+        if (!/^[0-9+()\-\s]+$/.test(val) || digits.length < 6 || digits.length > 15) {
+          msg = messages.phone;
+        }
+      } else if (field.id === 'field-message' && val && val.length < 10) {
+        msg = messages.message;
+      }
+      var wrap = field.closest ? field.closest('.form-field') : null;
+      var err = wrap ? wrap.querySelector('.field-error') : null;
+      if (wrap) { wrap.classList.toggle('form-field--invalid', !!msg); }
+      if (err) { err.textContent = msg; }
+      if (msg) { field.setAttribute('aria-invalid', 'true'); } else { field.removeAttribute('aria-invalid'); }
+      return !msg;
+    };
+    var requiredFields = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+    requiredFields.forEach(function (f) {
+      f.addEventListener('blur', function () { if ((f.value || '').trim() || f.type === 'checkbox') { checkField(f); } });
+      f.addEventListener('input', function () { if (f.getAttribute('aria-invalid') === 'true') { checkField(f); } });
+      f.addEventListener('change', function () { if (f.getAttribute('aria-invalid') === 'true' || f.type === 'checkbox') { checkField(f); } });
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      var firstInvalid = null;
+      requiredFields.forEach(function (f) {
+        if (!checkField(f) && !firstInvalid) { firstInvalid = f; }
+      });
+      if (firstInvalid) {
+        if (status) {
+          status.className = 'form-status is-visible is-error';
+          status.textContent = 'Please check the highlighted fields above, then try again.';
+        }
+        firstInvalid.focus();
         return;
       }
       var data = new FormData(form);
       var get = function (k) { return (data.get(k) || '').toString().trim(); };
       var chosen = select ? select.options[select.selectedIndex].text : get('product');
+      var phoneFull = (get('phone_code') + ' ' + get('phone')).trim();
       var subject = 'Website inquiry: ' + (get('product') === 'general' || !get('product') ? 'General' : chosen) + ' — ' + (get('company') || get('name'));
       var bodyLines = [
         'Name: ' + get('name'),
         'Company: ' + get('company'),
         'Email: ' + get('email'),
-        'Country: ' + (get('country') || '-'),
-        'Product / Product line: ' + chosen,
+        'Phone / WhatsApp: ' + phoneFull,
+        'Country: ' + get('country'),
+        'Product series / service: ' + chosen,
         'Quantity: ' + (get('quantity') || '-'),
         '',
         'Message:',
         get('message'),
         '',
+        'Privacy consent: Yes — agreed that NENVI may use these details to respond to this inquiry.',
         '— Sent from the NENVI website inquiry form'
       ];
       var href = 'mailto:Lily@nenghuiclean.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyLines.join('\n'));
 
       if (status) {
         status.className = 'form-status is-visible is-ok';
-        status.textContent = 'Thanks — your email app should now open with this inquiry ready to send. If nothing opens, please email Lily@nenghuiclean.com directly or call +86 512 6871 1500.';
+        status.textContent = 'Thanks — your email app should now open with this inquiry ready to send. If nothing opens, please email Lily@nenghuiclean.com, call +86 512 6871 1500, or message us on WhatsApp at +86 138 1525 2522.';
       }
       window.location.href = href;
     });
