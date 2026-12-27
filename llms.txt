@@ -8,7 +8,7 @@ Key facts: founded April 2007 in Suzhou, Jiangsu, China; ISO 9001, ISO 14001 and
 - [Home](https://dabaoagent.github.io/nenvi-website-preview/): NENVI overview — 9 cleanroom product series, 3 services, 5,000+ specifications, manufacturer since 2007 in Suzhou, China.
 - [Products & services](https://dabaoagent.github.io/nenvi-website-preview/products/): Index of 9 cleanroom product series and 3 cleanroom services.
 - [Industry solutions](https://dabaoagent.github.io/nenvi-website-preview/solutions/): Index of 8 industry solutions for semiconductor, photovoltaic, automotive, electronics, optics, medical, aerospace and display manufacturing.
-- [Insights](https://dabaoagent.github.io/nenvi-website-preview/insights/): Cleanroom buying guides and ESD control checklists.
+- [News & FAQ](https://dabaoagent.github.io/nenvi-website-preview/insights/): Cleanroom buying guides, answers and ESD control checklists.
 
 ## Products & services
 - [Cleanroom Wipes](https://dabaoagent.github.io/nenvi-website-preview/products/cleanroom-wipes/): Cleanroom wipes from sealed-edge polyester to ultra-fine microfibre, presaturated wipes and roll wipes — selected by substrate, edge finish and cleanroom class. 12 products, available on request, customizable and OEM/ODM.

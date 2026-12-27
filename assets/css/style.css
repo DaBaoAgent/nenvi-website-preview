@@ -1207,3 +1207,30 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .phone-group{grid-template-columns:104px 1fr}
   .product-detail__actions .btn{width:100%}
 }
+
+/* R13: persistent Quote / Sample CTAs in the topbar and mobile nav */
+.topbar__quick{display:none;align-items:center;gap:18px;white-space:nowrap}
+.topbar__quick a{font-weight:700;color:#fff!important}
+.topbar__quick a:hover{color:var(--aqua)!important}
+.mobile-nav__cta{display:grid;gap:10px;margin-top:18px}
+.mobile-nav__cta .btn{width:100%;margin-top:0}
+@media (max-width:1199px){
+  .topbar__quick{display:flex}
+  .topbar__meta{display:none}
+  .topbar__inner{justify-content:center;text-align:center}
+}
+
+/* R13: header fits 8 items (incl. News & FAQ) + Quote / Sample CTAs */
+.nav a{white-space:nowrap}
+.header__actions .btn{white-space:nowrap}
+@media (max-width:1499px){.brand__divider,.brand__tag{display:none}}
+@media (min-width:1200px){
+  .header__inner{gap:12px}
+  .nav{gap:16px}
+  .header__actions{gap:8px}
+  .header__actions .btn--sm{padding:0 12px;font-size:.82rem}
+}
+@media (min-width:1200px) and (max-width:1339px){
+  .nav{gap:12px}
+  .nav a{font-size:.85rem}
+}

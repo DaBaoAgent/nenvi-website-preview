@@ -280,6 +280,7 @@
     var params = new URLSearchParams(window.location.search);
     var product = params.get('product');
     var item = params.get('item');
+    var intent = params.get('intent');
     var select = form.querySelector('#field-product');
     var message = form.querySelector('#field-message');
 
@@ -289,6 +290,10 @@
     }
     if (item && message && !message.value) {
       message.value = "Hello, I'd like to learn more about " + item + ". Please share specifications, sample availability and lead time.";
+    }
+    if (intent && message && !message.value) {
+      if (intent === 'sample') { message.value = "Hello, I'd like to request samples for evaluation. Please share sample availability and lead time."; }
+      else if (intent === 'quote') { message.value = "Hello, I'd like a quotation for the following items. Please share pricing and lead time."; }
     }
 
     var status = form.querySelector('.form-status');
