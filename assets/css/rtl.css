@@ -1,0 +1,85 @@
+/* NENG-10 — Arabic (RTL) layout layer. Loaded only on /ar/ pages, after style.min.css. */
+@font-face{font-family:'Noto Sans Arabic';src:url('../fonts/NotoSansArabic-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Sans Arabic';src:url('../fonts/NotoSansArabic-600.woff2') format('woff2');font-weight:600 800;font-style:normal;font-display:swap}
+
+[lang="ar"] body{font-family:'Inter','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;letter-spacing:0}
+[lang="ar"] h1,[lang="ar"] h2,[lang="ar"] h3,[lang="ar"] h4,[lang="ar"] .eyebrow,[lang="ar"] .btn,[lang="ar"] .nav-link,[lang="ar"] .text-link,[lang="ar"] .stat strong,[lang="ar"] .hero__caption strong,[lang="ar"] .data-table th,[lang="ar"] .trust-ribbon__track{font-family:'Manrope','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;letter-spacing:0}
+[lang="ar"] .eyebrow{text-transform:none}
+[lang="ar"] .data-table th{text-transform:none}
+[lang="ar"] .brand__tag{letter-spacing:0}
+
+/* Directional icons mirror */
+[dir="rtl"] .btn>svg,[dir="rtl"] .text-link>svg,[dir="rtl"] .solution-row__arrow,[dir="rtl"] .resource-link__arrow,[dir="rtl"] .hc-arrow svg,[dir="rtl"] .hc-link svg,[dir="rtl"] .hc-star__more svg,[dir="rtl"] .m-sub .m-sub__all svg,[dir="rtl"] .arrow-icon{transform:scaleX(-1)}
+[dir="rtl"] .solution-row:hover .solution-row__arrow{transform:translateX(-4px) scaleX(-1)}
+[dir="rtl"] .text-link:hover>svg{transform:scaleX(-1) translateX(-3px)}
+
+/* Text alignment & reading direction */
+[dir="rtl"] .data-table{text-align:right}
+[dir="rtl"] .cta-band__note{text-align:right}
+[dir="rtl"] .m-link--search{text-align:right}
+[dir="rtl"] .hero__content{padding-right:0;padding-left:40px}
+[dir="rtl"] .chain li:not(:last-child)::after{content:"←"}
+
+/* Stat row & facts grid borders */
+[dir="rtl"] .stat{border-right:0;border-left:1px solid var(--line)}
+[dir="rtl"] .stat:first-child{padding-left:28px;padding-right:0}
+[dir="rtl"] .stat:last-child{border-left:0}
+[dir="rtl"] .stat strong span{margin-left:0;margin-right:2px}
+[dir="rtl"] .facts-grid{border-left:0;border-right:1px solid var(--line)}
+[dir="rtl"] .fact{border-right:0;border-left:1px solid var(--line)}
+
+/* Mega menu */
+[dir="rtl"] .mega__aside{padding:6px 0 4px 22px;border-right:0;border-left:1px solid var(--line-soft)}
+[dir="rtl"] .m-sub a{border-left:0;border-right:1px solid var(--line);padding:9px 16px 9px 6px}
+[dir="rtl"] .m-sub a:hover{padding-left:6px;padding-right:20px}
+[dir="rtl"] .m-sub .m-sub__all svg{margin-left:0;margin-right:2px}
+[dir="rtl"] .faq-item summary::after{margin-right:0;margin-left:4px}
+
+/* Absolute positioned accents */
+[dir="rtl"] .skip-link{left:auto;right:16px}
+[dir="rtl"] .hero__caption{left:auto;right:34px}
+[dir="rtl"] .hero__dots{left:26px;right:auto}
+[dir="rtl"] .hero__badge{left:24px;right:auto}
+[dir="rtl"] .line-card__num{left:auto;right:20px}
+[dir="rtl"] .media-badge{left:auto;right:22px}
+[dir="rtl"] .step::before{left:auto;right:0}
+[dir="rtl"] .case-feature__tag{left:auto;right:18px}
+[dir="rtl"] .hero-film__tag,[dir="rtl"] .hero-film__controls{left:auto;right:16px}
+[dir="rtl"] .series-card__num{left:auto;right:16px}
+[dir="rtl"] .ind-card::after{left:auto;right:0;border-radius:3px 0 0 3px}
+[dir="rtl"] .case-index__list{border-left:0;border-right:1px solid rgba(79,195,247,.14)}
+[dir="rtl"] .case-feature__outro{border-left:0;border-right:3px solid var(--teal);border-radius:10px 0 0 10px}
+[dir="rtl"] .back-top{right:auto;left:24px}
+[dir="rtl"] .resource-link__arrow{margin-left:0;margin-right:auto}
+
+/* Trust ribbon marquee runs right-to-left naturally; keep tokens LTR-neutral */
+
+@media (max-width:960px){
+  [dir="rtl"] .hero__content{padding-left:0}
+  [dir="rtl"] .case-index__list{border-right:0;border-top:1px solid rgba(79,195,247,.14)}
+}
+@media (max-width:640px){
+  [dir="rtl"] .hero__caption{left:18px;right:18px}
+  [dir="rtl"] .hero__dots{left:14px;right:auto}
+  [dir="rtl"] .hero__badge{left:auto;right:14px}
+  [dir="rtl"] .back-top{left:14px;right:auto}
+  [dir="rtl"] .hero-film__tag{left:auto;right:12px}
+  [dir="rtl"] .hero-film__controls{left:auto;right:12px}
+  [dir="rtl"] .stat:first-child{padding-right:0;padding-left:28px}
+  [dir="rtl"] .stat:nth-child(odd){padding-left:28px;padding-right:0}
+  [dir="rtl"] .stat:nth-child(even){border-left:0}
+}
+
+/* Hero images sit on the left in RTL; overlay gradients mirror so copy stays readable */
+[dir="rtl"] .hc-slide__img{object-position:left center}
+[dir="rtl"] .hc-slide--garments::after,[dir="rtl"] .hc-slide--shoes::after{background:linear-gradient(270deg,rgba(11,79,156,.93) 0%,rgba(11,79,156,.86) 30%,rgba(11,79,156,.5) 48%,rgba(11,79,156,0) 62%)}
+[dir="rtl"] .hero--photo .hero__bg img{object-position:left center}
+[dir="rtl"] .hero--photo::after{background:linear-gradient(270deg,rgba(11,79,156,.93) 0%,rgba(11,79,156,.86) 46%,rgba(30,136,229,.46) 70%,rgba(79,195,247,.06) 100%)}
+[dir="rtl"] .page-hero--photo .page-hero__bg img{object-position:left center}
+
+/* Keep the five language pills in a fixed EN ES AR FR PT order, and keep phone/e-mail tokens LTR */
+[dir="rtl"] .lang-switch{direction:ltr}
+[dir="rtl"] a[href^="tel:"],[dir="rtl"] .topbar__wa span,[dir="rtl"] .footer-contact a,[dir="rtl"] .topbar__contacts>a{direction:ltr;unicode-bidi:isolate;display:inline-block}
+[dir="rtl"] .phone-group{direction:ltr}
+[dir="rtl"] .footer-contact span{unicode-bidi:plaintext}
+[dir="rtl"] .topbar__quick{direction:ltr}

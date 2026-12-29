@@ -3,6 +3,8 @@
   'use strict';
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var I18N = window.NENVI_I18N || {};
+  var T = function (key, fallback) { return Object.prototype.hasOwnProperty.call(I18N, key) ? I18N[key] : fallback; };
 
   // Scroll progress bar + back-to-top
   var progress = document.createElement('div');
@@ -13,7 +15,7 @@
   var backTop = document.createElement('button');
   backTop.className = 'back-top';
   backTop.type = 'button';
-  backTop.setAttribute('aria-label', 'Back to top');
+  backTop.setAttribute('aria-label', T('backToTop', 'Back to top'));
   backTop.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.body.appendChild(backTop);
   backTop.addEventListener('click', function () {
@@ -48,7 +50,7 @@
     var setNavState = function (open) {
       document.body.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? T('closeMenu', 'Close menu') : T('openMenu', 'Open menu'));
     };
     toggle.addEventListener('click', function () {
       setNavState(!document.body.classList.contains('nav-open'));
@@ -102,7 +104,7 @@
         film.setAttribute('data-film-state', state);
         filmToggle.hidden = false;
         var playing = state === 'playing';
-        filmToggle.setAttribute('aria-label', playing ? 'Pause NENVI brand film' : 'Play NENVI brand film');
+        filmToggle.setAttribute('aria-label', playing ? T('pauseFilm', 'Pause NENVI brand film') : T('playFilm', 'Play NENVI brand film'));
         var started = state === 'playing' || state === 'paused' || state === 'loading';
         filmSound.hidden = !started;
       };
@@ -145,7 +147,7 @@
         filmVideo.muted = !turnOn;
         film.setAttribute('data-sound', turnOn ? 'on' : 'off');
         filmSound.setAttribute('aria-pressed', turnOn ? 'true' : 'false');
-        filmSound.setAttribute('aria-label', turnOn ? 'Turn sound off' : 'Turn sound on');
+        filmSound.setAttribute('aria-label', turnOn ? T('soundOff', 'Turn sound off') : T('soundOn', 'Turn sound on'));
         if (turnOn && filmState !== 'playing') {
           filmUserPaused = false;
           filmPlay();
@@ -303,23 +305,23 @@
       if (hasOption) { select.value = product; }
     }
     if (item && message && !message.value) {
-      message.value = "Hello, I'd like to learn more about " + item + ". Please share specifications, sample availability and lead time.";
+      message.value = T('prefillItem', "Hello, I'd like to learn more about {item}. Please share specifications, sample availability and lead time.").replace('{item}', item);
     }
     if (intent && message && !message.value) {
-      if (intent === 'sample') { message.value = "Hello, I'd like to request samples for evaluation. Please share sample availability and lead time."; }
-      else if (intent === 'quote') { message.value = "Hello, I'd like a quotation for the following items. Please share pricing and lead time."; }
+      if (intent === 'sample') { message.value = T('prefillSample', "Hello, I'd like to request samples for evaluation. Please share sample availability and lead time."); }
+      else if (intent === 'quote') { message.value = T('prefillQuote', "Hello, I'd like a quotation for the following items. Please share pricing and lead time."); }
     }
 
     var status = form.querySelector('.form-status');
     var messages = {
-      name: 'Please enter your name.',
-      company: 'Please enter your company name.',
-      email: 'Please enter your email address.',
-      country: 'Please enter your country or region.',
-      phone: 'Please enter a valid phone number (6–15 digits; spaces, + and - allowed).',
-      product: 'Please choose a product series or service.',
-      message: 'Please tell us what you need (at least 10 characters).',
-      privacy: 'Please tick the box so we may respond to your inquiry.'
+      name: T('msgName', 'Please enter your name.'),
+      company: T('msgCompany', 'Please enter your company name.'),
+      email: T('msgEmail', 'Please enter your email address.'),
+      country: T('msgCountry', 'Please enter your country or region.'),
+      phone: T('msgPhone', 'Please enter a valid phone number (6–15 digits; spaces, + and - allowed).'),
+      product: T('msgProduct', 'Please choose a product series or service.'),
+      message: T('msgMessage', 'Please tell us what you need (at least 10 characters).'),
+      privacy: T('msgPrivacy', 'Please tick the box so we may respond to your inquiry.')
     };
     var checkField = function (field) {
       var msg = '';
@@ -327,9 +329,9 @@
       var isCheck = field.type === 'checkbox';
       var val = isCheck ? field.checked : (field.value || '').trim();
       if (field.required && !val) {
-        msg = messages[name] || 'This field is required.';
+        msg = messages[name] || T('msgRequired', 'This field is required.');
       } else if (field.id === 'field-email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
-        msg = 'Please enter a valid email address, e.g. name@company.com.';
+        msg = T('msgEmailInvalid', 'Please enter a valid email address, e.g. name@company.com.');
       } else if (field.id === 'field-phone' && val) {
         var digits = val.replace(/\D/g, '');
         if (!/^[0-9+()\-\s]+$/.test(val) || digits.length < 6 || digits.length > 15) {
@@ -361,7 +363,7 @@
       if (firstInvalid) {
         if (status) {
           status.className = 'form-status is-visible is-error';
-          status.textContent = 'Please check the highlighted fields above, then try again.';
+          status.textContent = T('formCheck', 'Please check the highlighted fields above, then try again.');
         }
         firstInvalid.focus();
         return;
@@ -390,7 +392,7 @@
 
       if (status) {
         status.className = 'form-status is-visible is-ok';
-        status.textContent = 'Thanks — your email app should now open with this inquiry ready to send. If nothing opens, please email Lily@nenghuiclean.com, call +86 512 6871 1500, or message us on WhatsApp at +86 138 1525 2522.';
+        status.textContent = T('formThanks', 'Thanks — your email app should now open with this inquiry ready to send. If nothing opens, please email Lily@nenghuiclean.com, call +86 512 6871 1500, or message us on WhatsApp at +86 138 1525 2522.');
       }
       window.location.href = href;
     });
@@ -425,7 +427,7 @@
         searchRequested = false;
         if (searchHint) {
           searchHint.hidden = false;
-          searchHint.textContent = 'Search is not available right now. Browse Products from the menu, or email Lily@nenghuiclean.com.';
+          searchHint.textContent = T('searchUnavailable', 'Search is not available right now. Browse Products from the menu, or email Lily@nenghuiclean.com.');
         }
       });
     };
@@ -483,13 +485,13 @@
       hits = hits.slice(0, 8);
       if (searchStatus) {
         searchStatus.textContent = hits.length
-          ? hits.length + ' result' + (hits.length > 1 ? 's' : '') + ' for ' + raw
-          : 'No results for ' + raw;
+          ? T('searchResults', '{n} results for {q}').replace('{n}', hits.length).replace('{q}', raw)
+          : T('searchNoResults', 'No results for {q}').replace('{q}', raw);
       }
       if (!hits.length) {
         var empty = document.createElement('p');
         empty.className = 'search-dialog__empty';
-        empty.appendChild(document.createTextNode('No pages match “' + raw + '”. Try “wipe”, “ESD”, “garment” — or email '));
+        empty.appendChild(document.createTextNode(T('searchEmpty', 'No pages match “{q}”. Try “wipe”, “ESD”, “garment” — or email ').replace('{q}', raw)));
         var mail = document.createElement('a');
         mail.href = 'mailto:Lily@nenghuiclean.com';
         mail.textContent = 'Lily@nenghuiclean.com';
@@ -506,7 +508,7 @@
         a.href = searchBase + (hit.item.u || '');
         var k = document.createElement('span');
         k.className = 'search-results__k';
-        k.textContent = hit.item.k || 'Page';
+        k.textContent = hit.item.k || T('page', 'Page');
         var t = document.createElement('span');
         t.className = 'search-results__t';
         t.appendChild(highlightText(hit.item.t || '', tokens));
