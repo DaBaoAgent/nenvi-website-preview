@@ -83,3 +83,9 @@
 [dir="rtl"] .phone-group{direction:ltr}
 [dir="rtl"] .footer-contact span{unicode-bidi:plaintext}
 [dir="rtl"] .topbar__quick{direction:ltr}
+
+/* AR-07/AR-08: force LTR for phone numbers and the carousel counter; pin the language switcher to the visual top-right */
+[dir="rtl"] .hc-count{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] .hc-ctrl{direction:ltr}
+[dir="rtl"] .topbar .lang-switch{order:-1;margin-inline-start:0;margin-inline-end:auto}
+[dir="rtl"] .topbar__inner{flex-wrap:wrap}
