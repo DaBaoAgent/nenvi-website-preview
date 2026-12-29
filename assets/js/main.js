@@ -66,7 +66,8 @@
     });
   }
 
-  // R9 hero brand film — poster-first; autoplay only on capable desktops, after load
+  // R9 / R14.3 hero brand film — muted autoplay when scrolled into view (all viewports);
+  // pauses off-screen and respects prefers-reduced-motion (click-to-play fallback).
   var film = document.querySelector('[data-hero-film]');
   if (film) {
     var filmVideo = film.querySelector('.hero-film__video');
@@ -79,14 +80,14 @@
       var filmState = 'idle';
       var filmLoaded = false;
       var filmUserPaused = false;
-      var filmInView = true;
+      var filmInView = false;
+      var filmAutoScheduled = false;
       var filmConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      var filmSmall = window.matchMedia('(max-width: 960px)');
       var filmReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       var filmSaveData = function () {
         return !!(filmConn && (filmConn.saveData || /(^|-)2g$/.test(filmConn.effectiveType || '')));
       };
-      var canAutoFilm = function () { return !filmReduced.matches && !filmSmall.matches && !filmSaveData(); };
+      var canAutoFilm = function () { return !filmReduced.matches && !filmSaveData(); };
 
       var drawFilmBar = function () {
         if (!filmBar) { return; }
@@ -152,48 +153,61 @@
       });
       filmVideo.addEventListener('click', function () { filmToggle.click(); });
 
-      // Pause off-screen or in a background tab; resume only if the film was auto-playing
-      if ('IntersectionObserver' in window) {
-        var filmIO = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            filmInView = entry.isIntersecting;
-            if (!filmInView && filmState === 'playing' && !filmUserPaused) {
-              filmVideo.pause();
-            } else if (filmInView && filmState === 'paused' && !filmUserPaused && canAutoFilm()) {
-              filmPlay();
-            }
-          });
-        }, { threshold: 0.2 });
-        filmIO.observe(film);
-      }
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          if (filmState === 'playing') { filmVideo.pause(); }
-        } else if (filmState === 'paused' && !filmUserPaused && filmInView && canAutoFilm()) {
-          filmPlay();
-        }
-      });
+      // Autoplay only when the film is on screen: start on first entry, pause off-screen, resume on return
       var filmAutoStart = function () {
         if (canAutoFilm() && filmInView && !document.hidden && filmState === 'idle') { filmPlay(); }
       };
       var filmScheduleAuto = function () {
-        if ('requestIdleCallback' in window) { window.requestIdleCallback(filmAutoStart, { timeout: 1800 }); }
-        else { window.setTimeout(filmAutoStart, 900); }
+        if (filmAutoScheduled) { return; }
+        filmAutoScheduled = true;
+        var run = function () {
+          filmAutoScheduled = false;
+          if ('requestIdleCallback' in window) { window.requestIdleCallback(filmAutoStart, { timeout: 1800 }); }
+          else { window.setTimeout(filmAutoStart, 900); }
+        };
+        if (document.readyState === 'complete') { run(); }
+        else { window.addEventListener('load', run, { once: true }); }
       };
-      if (document.readyState === 'complete') { filmScheduleAuto(); }
-      else { window.addEventListener('load', filmScheduleAuto); }
+      var filmResumeIfAuto = function () {
+        if (filmState === 'paused' && filmInView && !document.hidden && !filmUserPaused && canAutoFilm()) { filmPlay(); }
+      };
+      if ('IntersectionObserver' in window) {
+        var filmIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            filmInView = entry.isIntersecting;
+            if (!filmInView) {
+              if (filmState === 'playing') { filmVideo.pause(); }
+            } else if (!filmUserPaused && canAutoFilm()) {
+              if (filmState === 'idle') { filmScheduleAuto(); }
+              else { filmResumeIfAuto(); }
+            }
+          });
+        }, { threshold: 0.2 });
+        filmIO.observe(film);
+      } else {
+        filmInView = true;
+        filmScheduleAuto();
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          if (filmState === 'playing') { filmVideo.pause(); }
+        } else if (!filmUserPaused && canAutoFilm()) {
+          if (filmState === 'idle' && filmInView) { filmScheduleAuto(); }
+          else { filmResumeIfAuto(); }
+        }
+      });
 
       var filmModeChange = function () {
         if (!canAutoFilm() && filmState === 'playing' && !filmUserPaused) {
           filmUserPaused = true;
           filmVideo.pause();
         }
-        if (!filmReduced.matches && !filmSmall.matches && filmState === 'idle') { filmScheduleAuto(); }
+        if (!filmReduced.matches && !filmSaveData() && filmState === 'idle' && filmInView) { filmScheduleAuto(); }
       };
       if (filmReduced.addEventListener) { filmReduced.addEventListener('change', filmModeChange); }
-      if (filmSmall.addEventListener) { filmSmall.addEventListener('change', filmModeChange); }
+      else if (filmReduced.addListener) { filmReduced.addListener(filmModeChange); }
 
-      // Reveal the play control immediately (mobile, reduced motion and no-autoplay fallbacks)
+      // Reveal the play control immediately (reduced motion, Save-Data and blocked-autoplay fallbacks)
       setFilm('idle');
     }
   }
