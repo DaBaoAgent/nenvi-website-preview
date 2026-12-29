@@ -552,6 +552,9 @@
       }
     });
     if (searchClose) { searchClose.addEventListener('click', function () { searchDialog.close(); }); }
+    searchDialog.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); searchDialog.close(); }
+    });
     searchDialog.addEventListener('click', function (e) { if (e.target === searchDialog) { searchDialog.close(); } });
     searchDialog.addEventListener('close', function () {
       if (searchLastFocus && typeof searchLastFocus.focus === 'function') { searchLastFocus.focus(); }
